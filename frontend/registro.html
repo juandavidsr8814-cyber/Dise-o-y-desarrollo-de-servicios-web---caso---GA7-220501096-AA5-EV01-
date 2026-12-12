@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro | GranReserva</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+    <main class="tarjeta">
+        <h1>Crear cuenta</h1>
+
+        <form id="form-registro">   
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" required />
+
+             <label for="correo">Correo</label>
+             <input type="email" id="correo" required />
+             
+             <label for="contrasena">Contraseña</label>
+             <input type="password" id="contrasena" required />
+             
+             <label for="rol">Quiero registrarme como</label>
+             <select id="rol">
+                <option value="cliente">Cliente</option>
+                <option value="anfitrion">Anfitrión</option>
+            </select>
+            
+            <button type="submit">Registrarme</button>
+        </form>
+
+        <!-- Aquí se muestra la respuesta del servicio -->
+        <div id="mensaje" class="mensaje"></div>
+
+        <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </main>
+
+    <script>
+        //Dirección del servicio web 
+        const URL_API = "http://localhost:4000/api/auth";
+
+        const formulario = document.getElementById("form-registro");
+        const cuadroMensaje = document.getElementById("mensaje");
+
+        //Muestra un mensaje de écito o de error en pantalla
+        function mostrarMensaje(texto, esExito) { 
+            cuadroMensaje.textContent = texto;
+            cuadroMensaje.className = "mensaje " + (esExito ? "exito" : "error");
+        }
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault(); // evita que la página se recargue
+
+            // 1. Armamos los datos que pide el servicio
+            const datos= {
+                nombre: document.getElementById("nombre").value,
+                correo: document.getElementById("correo").value,
+                contrasena: document.getElementById("contrasena").value,
+                rol: document.getElementById("rol").value,
+             };
+
+             try {
+                // 2. Enviamos los datos al servicio de registro 
+                const respuesta = await fetch(URL_API + "/registro", {
+                    method: "POST", 
+                    headers: { "Content-Type": "application/json"},
+                    body: JSON.stringify(datos),
+                });
+
+                // 3. Leemos la respuesta y la mostramos 
+                const resultado = await respuesta.json();
+                mostrarMensaje(resultado.mensaje, resultado.ok);
+
+                if (resultado.ok) formulario.reset();
+             } catch (error) {
+               mostrarMensaje("No se pudo conectar con el servidor.", false);
+             }
+        });
+</script>
+</body>
+</html>
