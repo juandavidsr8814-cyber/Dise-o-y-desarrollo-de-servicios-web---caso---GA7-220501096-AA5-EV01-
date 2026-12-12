@@ -29,7 +29,7 @@ jsonwebtoken (token de sesión, cors y dotenv. Las páginas de prueba usan HTML,
 5. Abre "frontend/registro.html" con Live Server, usando la dirección "http://127.0.0.1:5500".
 
 > Nota: en "server.js" se configuran DNS públicos (Google y Cloudflare) porque la red local
-no resolvía la dirección del clúster de Atlas. Si tu red no tiene ese problema, puedes quitar esas dos líneas.
+> no resolvía la dirección del clúster de Atlas. Si tu red no tiene ese problema, puedes quitar esas dos líneas.
 
 ## Endpoints 
 | Método | Ruta               | Descripción                           |
